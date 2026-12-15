@@ -30,11 +30,12 @@ svg{height:3.6rem;width:2.4rem;stroke:#241650;stroke-width:3;fill:#241650}
 const N={q:[1,'Quarter'],h:[2,'Half'],d:[3,'Dotted half'],w:[4,'Whole']};
 const icon=t=>`<svg viewBox="0 0 24 36" aria-label="${N[t][1]} note"><ellipse cx="9" cy="29" rx="7" ry="5" ${t=='q'?'':'style="fill:none"'}/>${t=='w'?'':'<path d="M16 29V4"/>'}${t=='d'?'<circle cx="20.5" cy="29" r="2" stroke="none"/>':''}</svg>`;
 const R=[
-  ...['qqqq','hqq','hh'].map(s=>({r:'Count the beats',k:'count',s})),
-  ...['qq','h','qqq'].map(s=>({r:'Finish the measure',k:'build',s})),
-  ...['hqq','hqqq','qqqq'].map(s=>({r:'Rhythm detective',k:'yn',s})),
-  {r:'Stump the teacher: build your own 4-beat measure',k:'build',s:''}
-];
+...['qqqq','hqq','hh','w','d','qq'].map(s=>({r:'Count the beats',k:'count',s})),
+...['qq','h','qqq','q','d'].map(s=>({r:'Finish the measure',k:'build',s})),
+...['hqq','hqqq','qqqq','wq','dq','dh'].map(s=>({r:'Rhythm detective',k:'yn',s})),
+{r:'Stump the teacher: build a 4-beat measure',k:'build',s:''},
+{r:'Stump the teacher: build a tricky one that is not 4 beats',k:'trick',s:''}];
+let i=-1,stars=0,added=[],done=false,ctx;
 const $=id=>document.getElementById(id);
 const beats=s=>[...s].reduce((a,t)=>a+N[t][0],0);
 function tone(f,t,d,v){const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+d)}
@@ -60,4 +61,4 @@ function check(ok,hint=''){if(done)return;
  $('msg').textContent='🎉 You got it! '+(R[i].k=='trick'?hint:'');$('go').innerHTML=btn('Next','next()','w')}
 function next(){i++;added=[];done=false;missed=false;draw()}
 draw();
-</script>
+</script></script>
