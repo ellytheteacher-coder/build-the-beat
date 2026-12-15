@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Build the Beat!</title>
-<meta name="claude:search" content="A kids’ music rhythm game about 4/4 time. Players count beats, fill measures with quarter, half and whole notes, spot measures that don’t fit, hear their rhythms and collect stars.">
+<meta name="description" content="A fun interactive rhythm game where beginning music students count beats, complete measures, and explore rhythm in 4/4 time.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;color-scheme:light;--bg:#eef6ff;--card:#fff;--ink:#241650;--q:#ff6b9a;--h:#35c4b0;--w:#ffc43d;--line:#241650;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -30,11 +30,11 @@ svg{height:3.6rem;width:2.4rem;stroke:#241650;stroke-width:3;fill:#241650}
 const N={q:[1,'Quarter'],h:[2,'Half'],d:[3,'Dotted half'],w:[4,'Whole']};
 const icon=t=>`<svg viewBox="0 0 24 36" aria-label="${N[t][1]} note"><ellipse cx="9" cy="29" rx="7" ry="5" ${t=='q'?'':'style="fill:none"'}/>${t=='w'?'':'<path d="M16 29V4"/>'}${t=='d'?'<circle cx="20.5" cy="29" r="2" stroke="none"/>':''}</svg>`;
 const R=[
-...['qqqq','hqq','hh','w','d','qq'].map(s=>({r:'Count the beats',k:'count',s})),
-...['qq','h','qqq','q','d'].map(s=>({r:'Finish the measure',k:'build',s})),
-...['hqq','hqqq','qqqq','wq','dq','dh'].map(s=>({r:'Rhythm detective',k:'yn',s})),
-{r:'Stump the teacher: build a 4-beat measure',k:'build',s:''},
-{r:'Stump the teacher: build a tricky one that is not 4 beats',k:'trick',s:''}];
+...['qqqq','hqq','hh','w'].map(s=>({r:'Count the beats',k:'count',s})),
+...['qq','h','qqq','q'].map(s=>({r:'Finish the measure',k:'build',s})),
+...['hqq','hqqq','wq'].map(s=>({r:'Rhythm detective',k:'yn',s})),
+{r:'Stump the teacher: build your own 4-beat measure',k:'build',s:''}
+];
 let i=-1,stars=0,added=[],done=false,ctx;
 const $=id=>document.getElementById(id);
 const beats=s=>[...s].reduce((a,t)=>a+N[t][0],0);
@@ -50,15 +50,15 @@ function draw(){
  let c='';
  if(x.k=='count')c='<p>How many beats?</p>'+[2,3,4,5,6].map(n=>btn(n,`check(${n==beats(s)})`)).join('');
  else if(x.k=='yn')c='<p>Does it fit in one 4/4 measure?</p>'+btn('Yes',`check(${beats(s)==4})`,'h')+btn('No',`check(${beats(s)!=4})`,'q');
- else c=Object.keys(N).map(t=>btn('+ '+N[t][1],`add('${t}')`,t)).join('')+'<br>'+btn('Undo','if(!done){added.pop();draw()}')+btn('Check',x.k=='trick'?`check(${s.length>0&&beats(s)!=4},'That makes ${beats(s)} beats.')`:`check(${beats(s)==4},'That makes ${beats(s)} beats.')`);
+ else c=Object.keys(N).map(t=>btn('+ '+N[t][1],`add('${t}')`,t)).join('')+'<br>'+btn('Undo','if(!done){added.pop();draw()}')+btn('Check',`check(${beats(s)==4},'That makes ${beats(s)} beats.')`);
  $('game').innerHTML=`<h2>${x.r}</h2>${bar(s)}${btn('▶ Listen',`play('${s}')`)}<div>${c}</div><div id="msg" role="status"></div><div id="go"></div>`;
 }
-function add(t){if(!done&&beats(R[i].s+added.join(''))+N[t][0]<=(R[i].k=='trick'?8:8)){added.push(t);play(t);draw()}}
+function add(t){if(!done&&beats(R[i].s+added.join(''))+N[t][0]<=8){added.push(t);play(t);draw()}}
 let missed=false;
 function check(ok,hint=''){if(done)return;
  if(!ok){missed=true;$('msg').textContent='Not quite. '+hint+' Count again!';return}
  done=true;if(!missed)stars++;$('stars').textContent=`⭐ ${stars} of ${R.length}`;
- $('msg').textContent='🎉 You got it! '+(R[i].k=='trick'?hint:'');$('go').innerHTML=btn('Next','next()','w')}
+ $('msg').textContent='🎉 You got it!';$('go').innerHTML=btn('Next','next()','w')}
 function next(){i++;added=[];done=false;missed=false;draw()}
 draw();
-</script></script>
+</script>script>
